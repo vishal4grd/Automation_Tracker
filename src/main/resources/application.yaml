@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: AutoMatePoshanTracker
+  main:
+    web-application-type: none
+
+automation:
+  enabled: true
+  server-url: http://127.0.0.1:4723
+  adb-path: C:/Program Files/Netease/MuMuPlayer/nx_main/adb.exe
+  device-name: MuMu
+  udid: 127.0.0.1:7555
+  platform-name: Android
+  app-package: com.poshantracker
+  app-activity: com.poshantracker.MainActivity
+  submit-after-fill: true
+  confirm-submission: true
+  max-beneficiaries: -1
+  new-command-timeout-seconds: 180
+  beneficiary-name: ""
+  height-increment-inches: "1"
+  weight-increment-grams: "25"
+  height: ""
+  weight: ""
+  who-validation:
+    enabled: true
+    mode: AUTO_ADJUST # AUTO_ADJUST, STRICT, WARN
+    min-sd: -2.0
+    max-sd: 2.0
+    api-url: ""
+  locators:
+    dashboard-card: "xpath=//*[contains(@content-desc,'Dashboard') or contains(@text,'Dashboard')]/ancestor-or-self::*[@clickable='true'][1]"
+    growth-monitoring-pending: "xpath=//*[contains(@content-desc,'Pending') and @clickable='true'] | //*[contains(@text,'Pending')]/ancestor::*[@clickable='true'][1] | //*[contains(@text,'Growth Monitoring')]/..//*[@text='View']/ancestor-or-self::*[@clickable='true'][1]"
+    beneficiary-menu: ""
+    growth-monitoring-header: "xpath=//*[contains(@text,'Growth Monitoring')]"
+    beneficiary-item: "xpath=(//android.view.ViewGroup[@clickable='true' and contains(@content-desc, 'Gender')])[1]"
+    previous-height-value: "xpath=//*[contains(@text,'Height')]/following-sibling::android.widget.TextView[1]"
+    previous-weight-value: "xpath=//*[contains(@text,'Weight')]/following-sibling::android.widget.TextView[1]"
+    height-field: "xpath=(//android.widget.EditText)[1]"
+    weight-field: "xpath=(//android.widget.EditText)[2]"
+    save-button: "accessibilityId=PROCEED"
+    confirmation-submit-button: "xpath=//*[@text='SUBMIT']"
+    continue-button: "xpath=//*[contains(@text,'CONTINUE')]/ancestor::*[@clickable='true'][1]"
+    pending-tab: "xpath=//*[@content-desc='PENDING' or contains(@text,'PENDING')]/ancestor-or-self::*[@clickable='true']"
