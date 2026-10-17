@@ -1,83 +1,103 @@
-# AutoMatePoshanTracker
+# AutoMate Poshan Tracker
 
-This project runs a plain Maven Java Appium automation flow against the Poshan Tracker app on the MuMu emulator.
+Automated Growth Monitoring data-entry bot for the **Poshan Tracker** Android application running on the MuMu Emulator. It automates beneficiary height & weight updates with intelligent **WHO Child Growth Standards validation** to prevent children from falling into **SAM (Severe Acute Malnutrition)** or **MAM (Moderate Acute Malnutrition)**.
 
-## Current flow
+---
 
-1. Connect to the emulator through Appium.
-2. Open the configured app package and activity.
-3. Tap `Beneficiary`.
-4. Select a beneficiary.
-5. Update height and weight.
-6. Tap `Save`.
+## Key Features
 
-## Prerequisites
+- **Automated Workflow:** Navigates from Dashboard to Growth Monitoring Pending list, opens each child's profile, fills updated height/weight, confirms submission, and handles the success screen.
+- **Child-Specific Demographics:** Extracts individual Name, Gender, and Age (in months) dynamically from each beneficiary card.
+- **Intelligent WHO & SAM/MAM Prevention:**
+  - Validates proposed measurements against official **WHO Child Growth Standards (Weight-for-Age and Weight-for-Height)**.
+  - Automatically checks **Weight-for-Height Z-scores (-2SD / -3SD)**.
+  - If a child's weight would fall into SAM or MAM, the algorithm **intelligently auto-adjusts weight upwards** into the safe **NORMAL zone**.
+- **Daily Audit Logging:** Records every child's previous measurements, added increments (+inch, +grams), updated submitted values, and nutritional classification into a date-stamped text file: `records/YYYY-MM-DD.txt`.
+- **One-Click Execution:** Provided with `run-automation.bat` and `run-automation.ps1` for zero-friction launch.
 
-- MuMu emulator running.
-- ADB device visible, typically `127.0.0.1:7555`.
-- Appium server running on `http://127.0.0.1:4723`.
-- Appium UiAutomator2 driver installed.
-- Correct app package, app activity, and screen locators in `src/main/resources/application.yaml`.
+---
 
-## Configure
+## Quick Start
 
-Update the values in `src/main/resources/application.yaml`:
+### 1. Check Prerequisites
+For full installation details, environment variables, and emulator configuration, see:
+👉 **[PREREQUISITES.md](PREREQUISITES.md)**
 
-- `automation.app-package`
-- `automation.app-activity`
-- `automation.beneficiary-name`
-- `automation.height`
-- `automation.weight`
-- locator entries under `automation.locators`
+### 2. Pre-flight Setup
+1. Launch **MuMu Player** and ensure Poshan Tracker app is open.
+2. Ensure **Appium Server** is running on port `4723`.
+3. Verify emulator connectivity:
+   ```powershell
+   adb connect 127.0.0.1:7555
+   adb devices
+   ```
 
-Locator format is `strategy=value`.
+### 3. Run Automation
+- **Option 1 (One-Click):** Double click `run-automation.bat`
+- **Option 2 (PowerShell):**
+  ```powershell
+  powershell -ExecutionPolicy Bypass -File .\run-automation.ps1
+  ```
+- **Option 3 (Maven):**
+  ```powershell
+  .\mvnw.cmd exec:java
+  ```
 
-Supported strategies:
+---
 
-- `id`
-- `xpath`
-- `accessibilityId`
-- `uiautomator`
+## Configuration (`application.yaml`)
 
-Example:
+Edit `src/main/resources/application.yaml` to adjust behavior:
 
-```yaml
-automation:
-  locators:
-    beneficiary-menu: "id=com.example:id/beneficiary"
-    height-field: "id=com.example:id/height"
-    weight-field: "id=com.example:id/weight"
-    save-button: "id=com.example:id/save"
+| Property | Default | Description |
+| :--- | :--- | :--- |
+| `max-beneficiaries` | `-1` | Number of children to process (`-1` = all, `1` = test run) |
+| `height-increment-inches` | `"1"` | Height added per update (1 inch = 2.54 cm) |
+| `weight-increment-grams` | `"25"` | Weight added per update (25 gm = 0.025 kg) |
+| `who-validation.enabled` | `true` | Enable WHO growth validation |
+| `who-validation.mode` | `AUTO_ADJUST` | Prevents SAM/MAM by auto-correcting weight |
+| `confirm-submission` | `true` | Automatically clicks final SUBMIT confirmation |
+
+---
+
+## Daily Audit Log Output (`records/YYYY-MM-DD.txt`)
+
+Example entry:
+```text
+================================================================================
+POSHAN TRACKER - GROWTH MONITORING DAILY AUDIT LOG
+Date: 2026-10-17
+================================================================================
+
+[2026-10-17 14:40:22] Child #1: Kartik Kumar Singh
+  * Profile     : MALE, 70 months (5Y 10M)
+  * Previous    : Height = 128.62 cm    | Weight = 22.09 kg
+  * Added/Inc   : Height = +2.54 cm     | Weight = +0.025 kg (+25 gm)
+  * Updated     : Height = 131.16 cm    | Weight = 22.12 kg
+  * Status      : NORMAL
+  * Submission  : SUCCESS
+--------------------------------------------------------------------------------
 ```
 
-If `automation.locators.beneficiary-item` is left blank, the script will scroll and search using `automation.beneficiary-name`.
+---
 
-## Run
+## Project Structure
 
-```powershell
-.\mvnw.cmd exec:java
 ```
-
-For a one-click local run on this machine, use:
-
-```powershell
-.\run-automation.ps1
+AutoMatePoshanTracker/
+├── PREREQUISITES.md                  # Comprehensive setup & troubleshooting guide
+├── README.md                         # Project documentation
+├── pom.xml                           # Maven dependencies
+├── run-automation.bat                # 1-click Windows batch launcher
+├── run-automation.ps1                # Automated environment setup & launch script
+├── records/                          # Auto-generated daily audit logs (YYYY-MM-DD.txt)
+└── src/main/java/com/post/automation/automateposhantracker/
+    ├── AutoMatePoshanTrackerApplication.java  # Main runner entry point
+    ├── config/                       # Configuration loader & properties
+    ├── driver/                       # Appium AndroidDriver factory
+    ├── model/                        # ChildProfile, NutritionStatus, ValidationResult
+    └── service/                      # Core automation & WHO services
+        ├── PoshanTrackerAutomationService.java # Main UI interaction loop
+        ├── GrowthRecordLoggerService.java     # Daily date-stamped audit file logger
+        └── who/                               # WHO Standards data & SAM/MAM prevention
 ```
-
-This script:
-
-- sets `JAVA_HOME` to the installed JDK 21
-- adds MuMu `adb.exe` and the Appium npm shim to `PATH`
-- starts Appium if port `4723` is not already open
-- launches Poshan Tracker on MuMu
-- runs the Maven Java automation
-
-## Next step
-
-Once you confirm the app package, activity, and real locators, this can be extended to:
-
-- handle login
-- pick the nth beneficiary
-- read data from Excel or CSV
-- retry failed updates
-- capture screenshots and logs
