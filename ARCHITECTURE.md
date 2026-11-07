@@ -6,6 +6,8 @@ This document provides a comprehensive overview of the **System Architecture**, 
 
 ## 🏗️ 1. High-Level System Architecture
 
+![System Architecture](architecture-diagram.svg)
+
 The application adopts a **Layered Hybrid Automation Architecture** combining Appium (WebDriver / UiAutomator2) with low-level ADB controls to deliver reliable, high-speed mobile automation for the Poshan Tracker Android app.
 
 ```mermaid
@@ -72,6 +74,8 @@ flowchart TD
 ---
 
 ## 🔄 2. End-to-End Sequence Diagram
+
+![Sequence Diagram](sequence-diagram.svg)
 
 The following sequence diagram outlines the entire lifecycle: from environment bootstrap and application startup, through navigation, card discovery, WHO SAM/MAM validation, UI form filling, submission confirmation, and daily audit logging.
 

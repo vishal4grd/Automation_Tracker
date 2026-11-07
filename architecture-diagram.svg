@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="100%" height="100%" style="background-color: #0d1117; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f6feb"/>
+      <stop offset="100%" stop-color="#0d419d"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8957e5"/>
+      <stop offset="100%" stop-color="#5a32a3"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#238636"/>
+      <stop offset="100%" stop-color="#196c2e"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d29922"/>
+      <stop offset="100%" stop-color="#9e6a03"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#da3633"/>
+      <stop offset="100%" stop-color="#a4262c"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#161b22"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a371f7"/>
+    </marker>
+
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-size: 24px; font-weight: 800; fill: #ffffff; }
+    .subtitle { font-size: 13px; fill: #8b949e; }
+    .layer-title { font-size: 13px; font-weight: 700; fill: #58a6ff; letter-spacing: 0.5px; }
+    .card-title { font-size: 14px; font-weight: 700; fill: #ffffff; }
+    .card-desc { font-size: 11px; fill: #8b949e; }
+    .card-detail { font-size: 11px; fill: #c9d1d9; }
+    .badge { font-size: 10px; font-weight: 600; fill: #ffffff; }
+  </style>
+
+  <!-- Header -->
+  <rect x="30" y="20" width="1140" height="70" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="30" y="20" width="8" height="70" rx="4" fill="#1f6feb"/>
+  <text x="60" y="52" class="title">AutoMate Poshan Tracker — Full System Architecture</text>
+  <text x="60" y="74" class="subtitle">Complete component stack: Launcher, Core Config, Orchestration, WHO Engine, Drivers &amp; Target Emulator</text>
+
+  <!-- LAYER 1: LAUNCHER & CONFIG -->
+  <rect x="30" y="110" width="360" height="230" rx="10" fill="url(#cardGrad)" stroke="#30363d" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="50" y="135" class="layer-title">1. LAUNCHER &amp; ENVIRONMENT</text>
+
+  <!-- Box: run-automation -->
+  <g transform="translate(50, 150)">
+    <rect width="320" height="70" rx="8" fill="#21262d" stroke="#1f6feb" stroke-width="1.5"/>
+    <text x="15" y="28" class="card-title">run-automation.ps1 / .bat</text>
+    <text x="15" y="48" class="card-desc">• JDK 21 &amp; Android SDK detection</text>
+    <text x="15" y="62" class="card-desc">• Appium auto-launch &amp; ADB connect 127.0.0.1:7555</text>
+  </g>
+
+  <!-- Box: Config & Properties -->
+  <g transform="translate(50, 235)">
+    <rect width="320" height="85" rx="8" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+    <text x="15" y="24" class="card-title">application.yaml &amp; Loader</text>
+    <text x="15" y="44" class="card-desc">• max-beneficiaries (-1 for all)</text>
+    <text x="15" y="58" class="card-desc">• height-increment-inches: 1" (+2.54 cm)</text>
+    <text x="15" y="72" class="card-desc">• weight-increment-grams: 25g (+0.025 kg)</text>
+  </g>
+
+  <!-- LAYER 2: ORCHESTRATION & STATE MACHINE -->
+  <rect x="420" y="110" width="400" height="360" rx="10" fill="url(#cardGrad)" stroke="#1f6feb" stroke-width="2" filter="url(#shadow)"/>
+  <text x="440" y="135" class="layer-title">2. CORE ORCHESTRATION LAYER</text>
+
+  <g transform="translate(440, 150)">
+    <rect width="360" height="150" rx="8" fill="#161b22" stroke="#58a6ff" stroke-width="1.5"/>
+    <rect x="0" y="0" width="360" height="32" rx="8" fill="url(#blueGrad)"/>
+    <text x="15" y="22" class="card-title">PoshanTrackerAutomationService</text>
+    <text x="15" y="52" class="card-detail">✔ State Machine: Home ➔ Dashboard ➔ Pending List</text>
+    <text x="15" y="72" class="card-detail">✔ Card Demographics Extractor (Name, Age, Gender)</text>
+    <text x="15" y="92" class="card-detail">✔ Read Previous Height &amp; Weight from Child Profile</text>
+    <text x="15" y="112" class="card-detail">✔ Type Height/Weight ➔ PROCEED ➔ SUBMIT Confirmation</text>
+    <text x="15" y="132" class="card-detail">✔ Success Detection ("Hurray!") ➔ Click CONTINUE</text>
+  </g>
+
+  <g transform="translate(440, 315)">
+    <rect width="360" height="70" rx="8" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+    <text x="15" y="26" class="card-title">LocatorParser</text>
+    <text x="15" y="48" class="card-desc">Parses XPath, AccessibilityID, ID, and UIAutomator</text>
+  </g>
+
+  <g transform="translate(440, 400)">
+    <rect width="360" height="55" rx="8" fill="#21262d" stroke="#f85149" stroke-width="1"/>
+    <text x="15" y="24" class="card-title" style="fill: #ff7b72;">GrowthRecordLoggerService</text>
+    <text x="15" y="42" class="card-desc">Appends daily audit trail to records/YYYY-MM-DD.txt</text>
+  </g>
+
+  <!-- LAYER 3: WHO GROWTH INTELLIGENCE -->
+  <rect x="850" y="110" width="320" height="360" rx="10" fill="url(#cardGrad)" stroke="#d29922" stroke-width="2" filter="url(#shadow)"/>
+  <text x="870" y="135" class="layer-title" style="fill: #e3b341;">3. WHO SAM/MAM INTELLIGENCE</text>
+
+  <g transform="translate(870, 150)">
+    <rect width="280" height="150" rx="8" fill="#161b22" stroke="#d29922" stroke-width="1.5"/>
+    <rect x="0" y="0" width="280" height="32" rx="8" fill="url(#amberGrad)"/>
+    <text x="15" y="22" class="card-title">WhoGrowthValidationService</text>
+    <text x="15" y="52" class="card-detail">Mode: AUTO_ADJUST</text>
+    <text x="15" y="72" class="card-detail">• WFH &lt; -3 SD: SAM (Severe)</text>
+    <text x="15" y="92" class="card-detail">• -3 to -2 SD: MAM (Moderate)</text>
+    <text x="15" y="112" class="card-detail" style="fill: #7ee787;">• Safe Auto-Adjust: Lifts weight</text>
+    <text x="15" y="130" class="card-detail" style="fill: #7ee787;">  to [-2 SD, -1 SD] safe zone</text>
+  </g>
+
+  <g transform="translate(870, 315)">
+    <rect width="280" height="65" rx="8" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+    <text x="15" y="24" class="card-title">WhoGrowthStandardsData</text>
+    <text x="15" y="44" class="card-desc">Weight-for-Age (0 to 60+ months)</text>
+  </g>
+
+  <g transform="translate(870, 395)">
+    <rect width="280" height="60" rx="8" fill="#21262d" stroke="#30363d" stroke-width="1"/>
+    <text x="15" y="24" class="card-title">WhoWeightForHeightData</text>
+    <text x="15" y="44" class="card-desc">Weight-for-Height Z-score tables</text>
+  </g>
+
+  <!-- LAYER 4: DRIVERS & DEVICE CONTROL -->
+  <rect x="30" y="490" width="790" height="160" rx="10" fill="url(#cardGrad)" stroke="#8957e5" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="50" y="515" class="layer-title" style="fill: #d2a8ff;">4. HYBRID DRIVER &amp; HARDWARE CONTROL</text>
+
+  <g transform="translate(50, 530)">
+    <rect width="360" height="100" rx="8" fill="#161b22" stroke="#8957e5" stroke-width="1.5"/>
+    <rect x="0" y="0" width="360" height="30" rx="8" fill="url(#purpleGrad)"/>
+    <text x="15" y="21" class="card-title">AndroidDriverFactory (Appium)</text>
+    <text x="15" y="52" class="card-detail">• UiAutomator2 Mobile Driver</text>
+    <text x="15" y="70" class="card-detail">• Element discovery (XPath, Accessibility IDs)</text>
+    <text x="15" y="88" class="card-detail">• Connection: http://127.0.0.1:4723</text>
+  </g>
+
+  <g transform="translate(430, 530)">
+    <rect width="370" height="100" rx="8" fill="#161b22" stroke="#8957e5" stroke-width="1.5"/>
+    <rect x="0" y="0" width="370" height="30" rx="8" fill="url(#purpleGrad)"/>
+    <text x="15" y="21" class="card-title">AdbDeviceService (Low-Level ADB)</text>
+    <text x="15" y="52" class="card-detail">• Coordinates Tap: Dashboard (350,980), Pending (725,1420)</text>
+    <text x="15" y="70" class="card-detail">• Fast Swipes &amp; Activity Launch (am start)</text>
+    <text x="15" y="88" class="card-detail" style="fill: #d2a8ff;">• Fallback Hardware Keyevents (Backspace 67, Digits 7-16)</text>
+  </g>
+
+  <!-- LAYER 5: TARGET EMULATOR & POSHAN APP -->
+  <rect x="30" y="670" width="1140" height="190" rx="10" fill="url(#cardGrad)" stroke="#238636" stroke-width="2" filter="url(#shadow)"/>
+  <text x="50" y="695" class="layer-title" style="fill: #3fb950;">5. EXECUTION ENVIRONMENT (MUMU PLAYER &amp; POSHAN TRACKER)</text>
+
+  <g transform="translate(50, 710)">
+    <rect width="340" height="130" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="15" y="30" class="card-title" style="fill: #3fb950;">MuMu Android Emulator</text>
+    <text x="15" y="55" class="card-detail">• Local UDID: 127.0.0.1:7555</text>
+    <text x="15" y="75" class="card-detail">• Port 7555 / 16384 paired via ADB</text>
+    <text x="15" y="95" class="card-detail">• High-performance Android 12 VM</text>
+  </g>
+
+  <g transform="translate(410, 710)">
+    <rect width="390" height="130" rx="8" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="15" y="30" class="card-title" style="fill: #3fb950;">Poshan Tracker Android App</text>
+    <text x="15" y="55" class="card-detail">• Package: com.poshantracker</text>
+    <text x="15" y="75" class="card-detail">• Activity: .MainActivity</text>
+    <text x="15" y="95" class="card-detail">• Modules: Growth Monitoring, Pending List, Child Profile</text>
+    <text x="15" y="115" class="card-detail">• Flow: Read -> Auto-Fill -> PROCEED -> SUBMIT</text>
+  </g>
+
+  <g transform="translate(820, 710)">
+    <rect width="330" height="130" rx="8" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+    <text x="15" y="30" class="card-title" style="fill: #ff7b72;">records/ Directory (Daily Audit)</text>
+    <text x="15" y="55" class="card-detail">• File format: records/YYYY-MM-DD.txt</text>
+    <text x="15" y="75" class="card-detail">• Complete timestamped audit trail</text>
+    <text x="15" y="95" class="card-detail">• Tracks Name, Age, Prev/New Values, Status</text>
+    <text x="15" y="115" class="card-detail">• Zero data loss with atomic log appends</text>
+  </g>
+
+  <!-- Connections -->
+  <line x1="370" y1="185" x2="440" y2="185" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="800" y1="200" x2="870" y2="200" stroke="#d29922" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="620" y1="455" x2="620" y2="530" stroke="#a371f7" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <line x1="230" y1="630" x2="230" y2="710" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="600" y1="630" x2="600" y2="710" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowGreen)"/>
+</svg>

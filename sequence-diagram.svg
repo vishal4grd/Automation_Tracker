@@ -1,0 +1,347 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1960" width="100%" height="100%" style="background-color: #0d1117; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1f6feb"/>
+      <stop offset="50%" stop-color="#8957e5"/>
+      <stop offset="100%" stop-color="#238636"/>
+    </linearGradient>
+    <linearGradient id="userBox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#21262d"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="serviceBox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f6feb"/>
+      <stop offset="100%" stop-color="#0d419d"/>
+    </linearGradient>
+    <linearGradient id="whoBox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d29922"/>
+      <stop offset="100%" stop-color="#9e6a03"/>
+    </linearGradient>
+    <linearGradient id="driverBox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8957e5"/>
+      <stop offset="100%" stop-color="#5a32a3"/>
+    </linearGradient>
+    <linearGradient id="appBox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#238636"/>
+      <stop offset="100%" stop-color="#196c2e"/>
+    </linearGradient>
+    <linearGradient id="loggerBox" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#da3633"/>
+      <stop offset="100%" stop-color="#a4262c"/>
+    </linearGradient>
+
+    <!-- Markers for arrows -->
+    <marker id="arrowSolid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arrowReturn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7ee787"/>
+    </marker>
+    <marker id="arrowAdb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d2a8ff"/>
+    </marker>
+    <marker id="arrowWho" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f0883e"/>
+    </marker>
+
+    <!-- Drop Shadows -->
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-size: 26px; font-weight: 800; fill: #ffffff; letter-spacing: 0.5px; }
+    .subtitle { font-size: 14px; fill: #8b949e; }
+    .actor-name { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    .actor-desc { font-size: 11px; fill: #c9d1d9; text-anchor: middle; }
+    .lifeline { stroke: #30363d; stroke-width: 1.5; stroke-dasharray: 6 6; }
+    .msg-text { font-size: 12px; fill: #e6edf3; font-weight: 500; }
+    .msg-ret-text { font-size: 12px; fill: #7ee787; font-style: italic; }
+    .msg-step { font-size: 11px; font-weight: 800; fill: #58a6ff; }
+    .divider-title { font-size: 14px; font-weight: 800; fill: #ffffff; }
+    .note-text { font-size: 11px; fill: #e6edf3; }
+    .loop-header { font-size: 13px; font-weight: 800; fill: #d2a8ff; }
+  </style>
+
+  <!-- Banner Background -->
+  <rect x="30" y="25" width="1420" height="75" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="30" y="25" width="8" height="75" rx="4" fill="url(#headerGrad)"/>
+  <text x="60" y="60" class="title">AutoMate Poshan Tracker — End-to-End Sequence Diagram</text>
+  <text x="60" y="85" class="subtitle">Complete runtime lifecycle: Bootstrap, Dual-Mode ADB/Appium Navigation, WHO Growth Intelligence, Data Entry &amp; Audit Logging</text>
+
+  <!-- Lifeline X Coordinates:
+       1. User: 110
+       2. run-automation.ps1: 270
+       3. Main App: 430
+       4. PoshanAutomationService: 600
+       5. AdbDeviceService: 770
+       6. AndroidDriver (Appium): 940
+       7. WhoValidationService: 1110
+       8. GrowthRecordLogger: 1260
+       9. MuMu / Poshan App: 1390
+  -->
+
+  <!-- ACTOR HEADERS -->
+  <!-- 1. User -->
+  <g transform="translate(45, 120)">
+    <rect width="130" height="56" rx="8" fill="url(#userBox)" stroke="#388bfd" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="65" y="27" class="actor-name">Operator / User</text>
+    <text x="65" y="44" class="actor-desc">Terminal / Batch</text>
+  </g>
+  <line x1="110" y1="180" x2="110" y2="1900" class="lifeline"/>
+
+  <!-- 2. Runner Script -->
+  <g transform="translate(205, 120)">
+    <rect width="130" height="56" rx="8" fill="url(#serviceBox)" stroke="#58a6ff" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="65" y="27" class="actor-name">run-automation.ps1</text>
+    <text x="65" y="44" class="actor-desc">Environment Pre-flight</text>
+  </g>
+  <line x1="270" y1="180" x2="270" y2="1900" class="lifeline"/>
+
+  <!-- 3. Main App -->
+  <g transform="translate(365, 120)">
+    <rect width="130" height="56" rx="8" fill="url(#userBox)" stroke="#8957e5" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="65" y="27" class="actor-name">AutoMateApplication</text>
+    <text x="65" y="44" class="actor-desc">Spring Boot / Loader</text>
+  </g>
+  <line x1="430" y1="180" x2="430" y2="1900" class="lifeline"/>
+
+  <!-- 4. Automation Service -->
+  <g transform="translate(525, 120)">
+    <rect width="150" height="56" rx="8" fill="url(#serviceBox)" stroke="#58a6ff" stroke-width="2" filter="url(#cardShadow)"/>
+    <text x="75" y="27" class="actor-name">AutomationService</text>
+    <text x="75" y="44" class="actor-desc">Orchestrator &amp; Loop</text>
+  </g>
+  <line x1="600" y1="180" x2="600" y2="1900" class="lifeline"/>
+
+  <!-- 5. ADB Device Service -->
+  <g transform="translate(705, 120)">
+    <rect width="130" height="56" rx="8" fill="url(#driverBox)" stroke="#a371f7" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="65" y="27" class="actor-name">AdbDeviceService</text>
+    <text x="65" y="44" class="actor-desc">Shell Tap / Swipe / Del</text>
+  </g>
+  <line x1="770" y1="180" x2="770" y2="1900" class="lifeline"/>
+
+  <!-- 6. AndroidDriver (Appium) -->
+  <g transform="translate(870, 120)">
+    <rect width="140" height="56" rx="8" fill="url(#driverBox)" stroke="#a371f7" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="70" y="27" class="actor-name">AndroidDriver</text>
+    <text x="70" y="44" class="actor-desc">Appium UiAutomator2</text>
+  </g>
+  <line x1="940" y1="180" x2="940" y2="1900" class="lifeline"/>
+
+  <!-- 7. WHO Validation Service -->
+  <g transform="translate(1040, 120)">
+    <rect width="140" height="56" rx="8" fill="url(#whoBox)" stroke="#e3b341" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="70" y="27" class="actor-name">WhoValidationService</text>
+    <text x="70" y="44" class="actor-desc">SAM/MAM Auto-Adjust</text>
+  </g>
+  <line x1="1110" y1="180" x2="1110" y2="1900" class="lifeline"/>
+
+  <!-- 8. Growth Record Logger -->
+  <g transform="translate(1200, 120)">
+    <rect width="120" height="56" rx="8" fill="url(#loggerBox)" stroke="#f85149" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="60" y="27" class="actor-name">RecordLogger</text>
+    <text x="60" y="44" class="actor-desc">records/YYYY-MM-DD</text>
+  </g>
+  <line x1="1260" y1="180" x2="1260" y2="1900" class="lifeline"/>
+
+  <!-- 9. MuMu / Poshan App -->
+  <g transform="translate(1335, 120)">
+    <rect width="115" height="56" rx="8" fill="url(#appBox)" stroke="#3fb950" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="57" y="27" class="actor-name">Poshan App</text>
+    <text x="57" y="44" class="actor-desc">MuMu Android VM</text>
+  </g>
+  <line x1="1390" y1="180" x2="1390" y2="1900" class="lifeline"/>
+
+  <!-- ========================================== -->
+  <!-- PHASE 1: ENVIRONMENT & BOOTSTRAP -->
+  <!-- ========================================== -->
+  <g transform="translate(50, 200)">
+    <rect width="1380" height="34" rx="6" fill="#161b22" stroke="#1f6feb" stroke-width="1"/>
+    <text x="15" y="22" class="divider-title">PHASE 1: ENVIRONMENT BOOTSTRAP &amp; PRE-FLIGHT CHECKS</text>
+  </g>
+
+  <!-- Step 1: User runs script -->
+  <text x="120" y="260" class="msg-step">1</text>
+  <text x="135" y="260" class="msg-text">run-automation.bat / run-automation.ps1</text>
+  <line x1="110" y1="267" x2="270" y2="267" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+
+  <!-- Step 2: Validate Environment -->
+  <text x="280" y="295" class="msg-step">2</text>
+  <text x="295" y="295" class="msg-text">Verify JDK 21, Android SDK, and MuMu ADB path</text>
+  <path d="M 270 300 C 310 300, 310 320, 270 320" stroke="#8b949e" stroke-width="1.5" fill="none" marker-end="url(#arrowSolid)"/>
+
+  <!-- Step 3: Check/Start Appium -->
+  <text x="280" y="345" class="msg-step">3</text>
+  <text x="295" y="345" class="msg-text">Test TCP 127.0.0.1:4723 -> If closed, spawn background Appium</text>
+  <path d="M 270 350 C 310 350, 310 370, 270 370" stroke="#a371f7" stroke-width="1.5" fill="none" marker-end="url(#arrowSolid)"/>
+
+  <!-- Step 4: adb connect -->
+  <text x="280" y="400" class="msg-step">4</text>
+  <text x="295" y="400" class="msg-text">adb connect 127.0.0.1:7555 (MuMu Player Port)</text>
+  <line x1="270" y1="407" x2="1390" y2="407" stroke="#d2a8ff" stroke-width="2" marker-end="url(#arrowAdb)"/>
+
+  <!-- Step 5: Launch Java App -->
+  <text x="280" y="440" class="msg-step">5</text>
+  <text x="295" y="440" class="msg-text">mvnw compile &amp; exec:java</text>
+  <line x1="270" y1="447" x2="430" y2="447" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+
+  <!-- Step 6: Load Config & Start Service -->
+  <text x="440" y="475" class="msg-step">6</text>
+  <text x="455" y="475" class="msg-text">AutomationPropertiesLoader.load("application.yaml")</text>
+  <path d="M 430 480 C 470 480, 470 500, 430 500" stroke="#8b949e" stroke-width="1.5" fill="none" marker-end="url(#arrowSolid)"/>
+
+  <text x="440" y="525" class="msg-step">7</text>
+  <text x="455" y="525" class="msg-text">automationService.run(properties)</text>
+  <line x1="430" y1="532" x2="600" y2="532" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+
+  <!-- ========================================== -->
+  <!-- PHASE 2: APP LAUNCH & SCREEN NAVIGATION -->
+  <!-- ========================================== -->
+  <g transform="translate(50, 560)">
+    <rect width="1380" height="34" rx="6" fill="#161b22" stroke="#8957e5" stroke-width="1"/>
+    <text x="15" y="22" class="divider-title">PHASE 2: DUAL-MODE APP LAUNCH &amp; SCREEN NAVIGATION</text>
+  </g>
+
+  <!-- Step 8: adb am start -->
+  <text x="610" y="620" class="msg-step">8</text>
+  <text x="625" y="620" class="msg-text">launchApp() -> adb shell am start com.poshantracker.MainActivity</text>
+  <line x1="600" y1="627" x2="770" y2="627" stroke="#d2a8ff" stroke-width="2" marker-end="url(#arrowAdb)"/>
+  <line x1="770" y1="627" x2="1390" y2="627" stroke="#d2a8ff" stroke-width="2" marker-end="url(#arrowAdb)"/>
+
+  <!-- Step 9: Create Appium Driver -->
+  <text x="610" y="660" class="msg-step">9</text>
+  <text x="625" y="660" class="msg-text">driverFactory.createDriver() -> Initialize UiAutomator2 session</text>
+  <line x1="600" y1="667" x2="940" y2="667" stroke="#a371f7" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <line x1="940" y1="667" x2="1390" y2="667" stroke="#a371f7" stroke-width="2" marker-end="url(#arrowSolid)"/>
+
+  <!-- Step 10: Step 1 Navigation - Swipe and Tap Dashboard -->
+  <text x="610" y="700" class="msg-step">10</text>
+  <text x="630" y="700" class="msg-text">navigateToPendingBeneficiaries() -> Step 1: swipeDown() &amp; tap(350, 980) [Dashboard]</text>
+  <line x1="600" y1="707" x2="770" y2="707" stroke="#d2a8ff" stroke-width="2" marker-end="url(#arrowAdb)"/>
+  <line x1="770" y1="707" x2="1390" y2="707" stroke="#d2a8ff" stroke-width="2" marker-end="url(#arrowAdb)"/>
+
+  <!-- Step 11: Step 2 Navigation - Tap Pending inside Growth Monitoring -->
+  <text x="610" y="740" class="msg-step">11</text>
+  <text x="630" y="740" class="msg-text">Step 2: tap(725, 1420) -> Click 'Pending' inside Growth Monitoring card</text>
+  <line x1="600" y1="747" x2="770" y2="747" stroke="#d2a8ff" stroke-width="2" marker-end="url(#arrowAdb)"/>
+  <line x1="770" y1="747" x2="1390" y2="747" stroke="#d2a8ff" stroke-width="2" marker-end="url(#arrowAdb)"/>
+
+  <text x="960" y="775" class="msg-ret-text">Screen 3 loaded: Beneficiary List with PENDING tab active</text>
+  <line x1="1390" y1="782" x2="600" y2="782" stroke="#7ee787" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrowReturn)"/>
+
+  <!-- ========================================== -->
+  <!-- PHASE 3: BENEFICIARY PROCESSING LOOP -->
+  <!-- ========================================== -->
+  <g transform="translate(50, 810)">
+    <!-- Loop Box Background -->
+    <rect width="1380" height="920" rx="8" fill="#161b22" stroke="#388bfd" stroke-width="2" stroke-dasharray="8 4"/>
+    <path d="M 0 0 L 160 0 L 150 28 L 0 28 Z" fill="#1f6feb"/>
+    <text x="15" y="20" class="loop-header">LOOP: FOR EACH CHILD</text>
+    <text x="175" y="20" class="subtitle">Until no more pending cards found OR max-beneficiaries limit reached</text>
+  </g>
+
+  <!-- Step 12: Ensure Pending Tab & Find Card -->
+  <text x="610" y="860" class="msg-step">12</text>
+  <text x="630" y="860" class="msg-text">ensurePendingTabActive() &amp; findElement(beneficiaryCardLocator)</text>
+  <line x1="600" y1="867" x2="940" y2="867" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <line x1="940" y1="867" x2="1390" y2="867" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+
+  <!-- Step 13: Extract Demographics -->
+  <text x="610" y="905" class="msg-step">13</text>
+  <text x="630" y="905" class="msg-text">extractChildProfileFromCard() -> Parse Name, Gender, Age in months from content-desc</text>
+  <line x1="600" y1="912" x2="940" y2="912" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <text x="960" y="935" class="msg-ret-text">Returns ChildProfile(Name="Kartik Kumar", Gender=MALE, Age=70m)</text>
+  <line x1="940" y1="942" x2="600" y2="942" stroke="#7ee787" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrowReturn)"/>
+
+  <!-- Step 14: Click Beneficiary Card -->
+  <text x="610" y="975" class="msg-step">14</text>
+  <text x="630" y="975" class="msg-text">click(beneficiaryCardLocator) -> Open Child Growth Monitoring Form</text>
+  <line x1="600" y1="982" x2="940" y2="982" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <line x1="940" y1="982" x2="1390" y2="982" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+
+  <!-- Step 15: Read Previous Height & Weight -->
+  <text x="610" y="1020" class="msg-step">15</text>
+  <text x="630" y="1020" class="msg-text">Read Previous Measurements: previous-height-value &amp; previous-weight-value</text>
+  <line x1="600" y1="1027" x2="940" y2="1027" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <text x="960" y="1050" class="msg-ret-text">Extracted: Height = 128.62 cm, Weight = 22.09 kg</text>
+  <line x1="940" y1="1057" x2="600" y2="1057" stroke="#7ee787" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrowReturn)"/>
+
+  <!-- Step 16: Compute Increments -->
+  <text x="610" y="1090" class="msg-step">16</text>
+  <text x="630" y="1090" class="msg-text">Compute Proposed Values: Height + 1 inch (2.54cm) = 131.16cm | Weight + 25g (0.025kg) = 22.12kg</text>
+  <path d="M 600 1097 C 640 1097, 640 1117, 600 1117" stroke="#d29922" stroke-width="1.5" fill="none" marker-end="url(#arrowWho)"/>
+
+  <!-- Step 17: WHO Validation & SAM/MAM Auto-Adjustment -->
+  <g transform="translate(610, 1140)">
+    <rect width="530" height="95" rx="6" fill="#21262d" stroke="#f0883e" stroke-width="1.5"/>
+    <text x="15" y="24" class="msg-step">17</text>
+    <text x="35" y="24" style="font-size: 13px; font-weight: 800; fill: #f0883e;">WHO SAM / MAM Growth Validation &amp; Intelligence</text>
+    <text x="15" y="47" class="note-text">• Check Weight-for-Age (WFA) against WHO Medians &amp; SD tables</text>
+    <text x="15" y="65" class="note-text">• Evaluate Weight-for-Height (WFH) Z-score: Normal [-2 SD to +2 SD]</text>
+    <text x="15" y="83" style="font-size: 11px; fill: #7ee787; font-weight: 600;">• If SAM (&lt; -3SD) or MAM (&lt; -2SD) -> Auto-Adjust weight to safe Normal midpoint</text>
+  </g>
+  <line x1="600" y1="1190" x2="1110" y2="1190" stroke="#f0883e" stroke-width="2" marker-end="url(#arrowWho)"/>
+  <text x="750" y="1255" class="msg-ret-text">ValidationResult (TargetHeight=131.16, TargetWeight=22.12, Status=NORMAL)</text>
+  <line x1="1110" y1="1262" x2="600" y2="1262" stroke="#7ee787" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrowReturn)"/>
+
+  <!-- Step 18: Form Input (Appium + ADB Keyevents Fallback) -->
+  <text x="610" y="1300" class="msg-step">18</text>
+  <text x="630" y="1300" class="msg-text">type(heightField, "131.16") &amp; type(weightField, "22.12")</text>
+  <line x1="600" y1="1307" x2="940" y2="1307" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <line x1="940" y1="1307" x2="1390" y2="1307" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+
+  <text x="630" y="1335" class="note-text" style="fill: #d2a8ff;">[Fallback] If sendKeys fails: AdbDeviceService.clearFocusedField() &amp; typeIntoFocusedField()</text>
+  <line x1="600" y1="1342" x2="770" y2="1342" stroke="#d2a8ff" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrowAdb)"/>
+  <line x1="770" y1="1342" x2="1390" y2="1342" stroke="#d2a8ff" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrowAdb)"/>
+
+  <!-- Step 19: Proceed & Confirm Submission -->
+  <text x="610" y="1380" class="msg-step">19</text>
+  <text x="630" y="1380" class="msg-text">click(accessibilityId="PROCEED")</text>
+  <line x1="600" y1="1387" x2="940" y2="1387" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <line x1="940" y1="1387" x2="1390" y2="1387" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+
+  <text x="610" y="1420" class="msg-step">20</text>
+  <text x="630" y="1420" class="msg-text">click(xpath="//*[@text='SUBMIT']") on Confirmation Popup Dialog</text>
+  <line x1="600" y1="1427" x2="940" y2="1427" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <line x1="940" y1="1427" x2="1390" y2="1427" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+
+  <!-- Step 21: Wait For Success & Continue -->
+  <text x="610" y="1460" class="msg-step">21</text>
+  <text x="630" y="1460" class="msg-text">waitForSuccess() -> Detect "Hurray!" screen &amp; click CONTINUE button</text>
+  <line x1="600" y1="1467" x2="940" y2="1467" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <line x1="940" y1="1467" x2="1390" y2="1467" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+
+  <!-- Step 22: Daily Audit Logging -->
+  <text x="610" y="1510" class="msg-step">22</text>
+  <text x="630" y="1510" class="msg-text">logRecord(childIndex, childProfile, prevH/W, newH/W, status, adjusted)</text>
+  <line x1="600" y1="1517" x2="1260" y2="1517" stroke="#f85149" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <text x="750" y="1545" class="note-text" style="fill: #f85149;">Appends record to file: records/YYYY-MM-DD.txt (Audit Trail)</text>
+
+  <!-- Step 23: Navigate Back to List for Next Child -->
+  <text x="610" y="1580" class="msg-step">23</text>
+  <text x="630" y="1580" class="msg-text">navigateBack() -> Return to PENDING List for the next beneficiary</text>
+  <line x1="600" y1="1587" x2="940" y2="1587" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+  <line x1="940" y1="1587" x2="1390" y2="1587" stroke="#58a6ff" stroke-width="2" marker-end="url(#arrowSolid)"/>
+
+  <text x="610" y="1630" class="subtitle" style="fill: #8b949e;">Check limits: if processedCount &gt;= max-beneficiaries or target child finished -> break loop</text>
+
+  <!-- ========================================== -->
+  <!-- PHASE 4: TEARDOWN -->
+  <!-- ========================================== -->
+  <g transform="translate(50, 1760)">
+    <rect width="1380" height="34" rx="6" fill="#161b22" stroke="#3fb950" stroke-width="1"/>
+    <text x="15" y="22" class="divider-title">PHASE 4: TEARDOWN &amp; SESSION CLEANUP</text>
+  </g>
+
+  <text x="610" y="1820" class="msg-step">24</text>
+  <text x="630" y="1820" class="msg-text">driver.quit() -> Terminate Appium session safely</text>
+  <line x1="600" y1="1827" x2="940" y2="1827" stroke="#3fb950" stroke-width="2" marker-end="url(#arrowSolid)"/>
+
+  <text x="440" y="1860" class="msg-step">25</text>
+  <text x="455" y="1860" class="msg-text">Process completed successfully. All records updated in records/ directory.</text>
+  <line x1="600" y1="1867" x2="110" y2="1867" stroke="#7ee787" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#arrowReturn)"/>
+</svg>
