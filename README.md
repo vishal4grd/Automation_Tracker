@@ -17,6 +17,12 @@ Automated Growth Monitoring data-entry bot for the **Poshan Tracker** Android ap
 
 ---
 
+## Architecture & Sequence Diagram
+For detailed architecture layers, complete sequence flow diagrams, and component breakdowns, see:
+👉 **[ARCHITECTURE.md](ARCHITECTURE.md)**
+
+---
+
 ## Quick Start
 
 ### 1. Check Prerequisites
