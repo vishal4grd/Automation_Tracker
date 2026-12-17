@@ -63,21 +63,34 @@ public class WhoWeightForHeight {
     }
 
     /**
-     * Returns the minimum weight (in kg) that keeps the child in the NORMAL
-     * range for this height, i.e. exactly at -2 SD + a small safety margin.
+     * Checks if the weight is malnourished (SAM/MAM) OR dangerously close to the
+     * MAM (-2 SD) boundary. A child below -1 SD or within 0.6 kg of -2 SD is at risk.
+     */
+    public boolean isNearMalnourished(BigDecimal weight) {
+        if (weight == null) {
+            return true;
+        }
+        double w = weight.doubleValue();
+        return w < (weightMinus2SD + 0.60) || w < weightMinus1SD;
+    }
+
+    /**
+     * Returns the minimum safe weight (in kg) that keeps the child firmly in the NORMAL
+     * range for this height. Placed at -1 SD to ensure zero chance of falling into MAM.
      */
     public BigDecimal getMinNormalWeight() {
-        // Place just above -2 SD to ensure NORMAL classification
-        return BigDecimal.valueOf(weightMinus2SD).add(BigDecimal.valueOf(0.1));
+        return BigDecimal.valueOf(weightMinus1SD);
     }
 
     /**
      * Returns a "safe normal" target weight for this height.
-     * This is halfway between -2 SD and Median — safely above MAM but
-     * not unrealistically high.
+     * Places the child comfortably in the middle of the NORMAL zone:
+     * halfway between -1 SD and Median (Z ~ -0.5 SD).
+     * This guarantees a 1.5 - 2.5 kg safety cushion above the -2 SD (MAM) boundary,
+     * ensuring the child ALWAYS displays GREEN in Poshan Tracker.
      */
     public BigDecimal getSafeNormalWeight() {
-        double safeWeight = (weightMinus2SD + weightMinus1SD) / 2.0;
+        double safeWeight = (weightMinus1SD + weightMedian) / 2.0;
         return BigDecimal.valueOf(Math.round(safeWeight * 100.0) / 100.0);
     }
 

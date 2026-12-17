@@ -36,7 +36,8 @@ public class PoshanTrackerAutomationService {
             AdbDeviceService adbDeviceService,
             AndroidDriverFactory driverFactory,
             LocatorParser locatorParser) {
-        this(adbDeviceService, driverFactory, locatorParser, new WhoGrowthValidationService(), new GrowthRecordLoggerService());
+        this(adbDeviceService, driverFactory, locatorParser, new WhoGrowthValidationService(),
+                new GrowthRecordLoggerService());
     }
 
     public PoshanTrackerAutomationService(
@@ -44,7 +45,8 @@ public class PoshanTrackerAutomationService {
             AndroidDriverFactory driverFactory,
             LocatorParser locatorParser,
             WhoGrowthValidationService whoGrowthValidationService) {
-        this(adbDeviceService, driverFactory, locatorParser, whoGrowthValidationService, new GrowthRecordLoggerService());
+        this(adbDeviceService, driverFactory, locatorParser, whoGrowthValidationService,
+                new GrowthRecordLoggerService());
     }
 
     public PoshanTrackerAutomationService(
@@ -67,11 +69,18 @@ public class PoshanTrackerAutomationService {
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30));
             System.out.println("Submit After Fill: " + properties.isSubmitAfterFill());
             System.out.println("Confirm Submission: " + properties.isConfirmSubmission());
-            System.out.println("WHO Validation Enabled: " + (properties.getWhoValidation() != null && properties.getWhoValidation().isEnabled()));
-            System.out.println("Confirmation Submit Locator: " + properties.getLocators().getConfirmationSubmitButton());
+            System.out.println("WHO Validation Enabled: "
+                    + (properties.getWhoValidation() != null && properties.getWhoValidation().isEnabled()));
+            System.out
+                    .println("Confirmation Submit Locator: " + properties.getLocators().getConfirmationSubmitButton());
 
             System.out.println("Navigating to Pending Beneficiaries...");
             navigateToPendingBeneficiaries(driver, properties);
+
+            String targetChild = System.getProperty("targetChild", "").trim();
+            if (!targetChild.isEmpty()) {
+                System.out.println("Target Child Filter Active: " + targetChild);
+            }
 
             int processedCount = 0;
             while (true) {
@@ -82,9 +91,23 @@ public class PoshanTrackerAutomationService {
                 } catch (InterruptedException e) {
                 }
 
+                if (!targetChild.isEmpty()) {
+                    try {
+                        WebElement searchBox = wait.until(ExpectedConditions.presenceOfElementLocated(By.className("android.widget.EditText")));
+                        searchBox.click();
+                        searchBox.clear();
+                        searchBox.sendKeys(targetChild);
+                        Thread.sleep(1500);
+                    } catch (Exception e) {
+                        System.out.println("Could not use search box: " + e.getMessage());
+                    }
+                }
+
                 By beneficiaryLocator = resolveBeneficiaryLocator(driver, properties);
                 if (!isElementPresent(driver, wait, beneficiaryLocator)) {
-                    System.out.println("No more beneficiaries found to process.");
+                    System.out.println(targetChild.isEmpty()
+                            ? "No more beneficiaries found to process."
+                            : "Target child not found: " + targetChild);
                     break;
                 }
 
@@ -102,9 +125,12 @@ public class PoshanTrackerAutomationService {
 
                 click(wait, beneficiaryLocator);
 
-                // 2. Read previous height and weight specific to this child from the detail screen
-                BigDecimal previousHeight = parseDisplayedDecimalOptional(driver, wait, properties.getLocators().getPreviousHeightValue());
-                BigDecimal previousWeight = parseDisplayedDecimalOptional(driver, wait, properties.getLocators().getPreviousWeightValue());
+                // 2. Read previous height and weight specific to this child from the detail
+                // screen
+                BigDecimal previousHeight = parseDisplayedDecimalOptional(driver, wait,
+                        properties.getLocators().getPreviousHeightValue());
+                BigDecimal previousWeight = parseDisplayedDecimalOptional(driver, wait,
+                        properties.getLocators().getPreviousWeightValue());
                 childProfile.setPreviousHeight(previousHeight);
                 childProfile.setPreviousWeight(previousWeight);
 
@@ -112,7 +138,9 @@ public class PoshanTrackerAutomationService {
                     System.out.println(String.format("Previous Recorded Values for %s: Height = %s cm, Weight = %s kg",
                             childProfile.getName(), previousHeight.toPlainString(), previousWeight.toPlainString()));
                 } else {
-                    System.out.println("No previous reading found on screen. Initializing from WHO median standards for age " + childProfile.getAgeMonths() + "m.");
+                    System.out.println(
+                            "No previous reading found on screen. Initializing from WHO median standards for age "
+                                    + childProfile.getAgeMonths() + "m.");
                 }
 
                 // 3. Compute proposed individual height & weight for this child
@@ -124,9 +152,10 @@ public class PoshanTrackerAutomationService {
                 ValidationResult validationResult = null;
 
                 // 4. Validate this child's measurements against WHO Child Growth Standards
-                //    and ensure NO child falls into SAM or MAM category
+                // and ensure NO child falls into SAM or MAM category
                 if (properties.getWhoValidation() != null && properties.getWhoValidation().isEnabled()) {
-                    validationResult = whoGrowthValidationService.validateAndAdjust(childProfile, proposedHeight, proposedWeight, properties);
+                    validationResult = whoGrowthValidationService.validateAndAdjust(childProfile, proposedHeight,
+                            proposedWeight, properties);
                     System.out.println(validationResult.getMessage());
                     heightValue = formatDecimal(validationResult.getTargetHeight());
                     weightValue = formatDecimal(validationResult.getTargetWeight());
@@ -166,7 +195,8 @@ public class PoshanTrackerAutomationService {
                     }
                 }
 
-                // 7. Save record into daily date-stamped text file (e.g. records/YYYY-MM-DD.txt)
+                // 7. Save record into daily date-stamped text file (e.g.
+                // records/YYYY-MM-DD.txt)
                 recordLoggerService.logRecord(
                         processedCount,
                         childProfile,
@@ -180,13 +210,15 @@ public class PoshanTrackerAutomationService {
 
                 if (hasText(properties.getBeneficiaryName())) {
                     // If a specific name was targeted, stop after one processing
-                    System.out.println("Target beneficiary '" + properties.getBeneficiaryName() + "' processed. Stopping.");
+                    System.out.println(
+                            "Target beneficiary '" + properties.getBeneficiaryName() + "' processed. Stopping.");
                     break;
                 }
 
                 // Check max-beneficiaries limit
                 if (properties.getMaxBeneficiaries() > 0 && processedCount >= properties.getMaxBeneficiaries()) {
-                    System.out.println("Reached max-beneficiaries limit (" + properties.getMaxBeneficiaries() + "). Stopping.");
+                    System.out.println(
+                            "Reached max-beneficiaries limit (" + properties.getMaxBeneficiaries() + "). Stopping.");
                     break;
                 }
 
@@ -196,7 +228,8 @@ public class PoshanTrackerAutomationService {
         } finally {
             try {
                 driver.quit();
-            } catch (Exception ignored) {}
+            } catch (Exception ignored) {
+            }
         }
     }
 
@@ -220,7 +253,8 @@ public class PoshanTrackerAutomationService {
 
             for (int i = 0; i < textViews.size(); i++) {
                 String text = textViews.get(i).getText();
-                if (text == null || text.isBlank()) continue;
+                if (text == null || text.isBlank())
+                    continue;
 
                 if (i == 0 && !text.equalsIgnoreCase("Gender") && !text.equalsIgnoreCase("Age")) {
                     name = text.trim();
@@ -239,7 +273,8 @@ public class PoshanTrackerAutomationService {
 
             return new ChildProfile(name, gender, ageMonths);
         } catch (Exception e) {
-            System.out.println("Note: Could not extract card description (" + e.getMessage() + "). Using standard profile.");
+            System.out.println(
+                    "Note: Could not extract card description (" + e.getMessage() + "). Using standard profile.");
             return new ChildProfile("Unknown Child", Gender.MALE, 36);
         }
     }
@@ -284,13 +319,13 @@ public class PoshanTrackerAutomationService {
         // Try clicking CONTINUE if visible
         try {
             List<WebElement> continueBtns = driver.findElements(By.xpath(
-                "//*[contains(@text,'CONTINUE') or contains(@text,'Continue') or @content-desc='CONTINUE']"
-            ));
+                    "//*[contains(@text,'CONTINUE') or contains(@text,'Continue') or @content-desc='CONTINUE']"));
             if (!continueBtns.isEmpty()) {
                 continueBtns.get(0).click();
                 Thread.sleep(1500);
             }
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+        }
 
         if (isBeneficiaryListOpen(driver)) {
             return;
@@ -300,7 +335,8 @@ public class PoshanTrackerAutomationService {
         try {
             driver.navigate().back();
             Thread.sleep(1500);
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+        }
 
         // If back placed us on Home or Dashboard, re-navigate to Pending
         if (!isBeneficiaryListOpen(driver)) {
@@ -322,19 +358,29 @@ public class PoshanTrackerAutomationService {
                 System.out.println("Returned to Beneficiary List via Back.");
                 return;
             }
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+        }
 
         // Step 1: On 1st screen (Home) -> scroll down and click on Dashboard
         System.out.println("Step 1: Scrolling down and clicking Dashboard...");
         adbDeviceService.swipeDown(properties);
-        try { Thread.sleep(1200); } catch (InterruptedException ignored) {}
+        try {
+            Thread.sleep(1200);
+        } catch (InterruptedException ignored) {
+        }
         adbDeviceService.tap(properties, 350, 980);
-        try { Thread.sleep(2000); } catch (InterruptedException ignored) {}
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException ignored) {
+        }
 
         // Step 2: On 2nd screen (Dashboard) -> click Pending inside Growth Monitoring
         System.out.println("Step 2: Clicking Pending inside Growth Monitoring...");
         adbDeviceService.tap(properties, 725, 1420);
-        try { Thread.sleep(2000); } catch (InterruptedException ignored) {}
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException ignored) {
+        }
 
         // Step 3: Now on 3rd screen (Beneficiary List)
         System.out.println("Step 3: Growth Monitoring Pending Beneficiary List ready.");
@@ -342,16 +388,14 @@ public class PoshanTrackerAutomationService {
 
     private boolean isBeneficiaryListOpen(AndroidDriver driver) {
         List<WebElement> elements = driver.findElements(By.xpath(
-            "//*[@content-desc='PENDING' or contains(@text,'PENDING') or contains(@content-desc,'Gender')]"
-        ));
+                "//*[@content-desc='PENDING' or contains(@text,'PENDING') or contains(@content-desc,'Gender')]"));
         return !elements.isEmpty();
     }
 
     private void ensurePendingTabActive(AndroidDriver driver, WebDriverWait wait, AutomationProperties properties) {
         try {
             List<WebElement> pendingTabs = driver.findElements(By.xpath(
-                "//*[@content-desc='PENDING' or contains(@text,'PENDING') or contains(@text,'Pending')]/ancestor-or-self::*[@clickable='true'][1]"
-            ));
+                    "//*[@content-desc='PENDING' or contains(@text,'PENDING') or contains(@text,'Pending')]/ancestor-or-self::*[@clickable='true'][1]"));
             if (!pendingTabs.isEmpty()) {
                 WebElement tab = pendingTabs.get(0);
                 try {
@@ -365,7 +409,8 @@ public class PoshanTrackerAutomationService {
         }
     }
 
-    private BigDecimal resolveProposedHeight(BigDecimal previousHeight, ChildProfile profile, AutomationProperties properties) {
+    private BigDecimal resolveProposedHeight(BigDecimal previousHeight, ChildProfile profile,
+            AutomationProperties properties) {
         if (hasText(properties.getHeight())) {
             return parseDecimal(properties.getHeight(), null);
         }
@@ -386,7 +431,8 @@ public class PoshanTrackerAutomationService {
         return previousHeight.add(increment);
     }
 
-    private BigDecimal resolveProposedWeight(BigDecimal previousWeight, ChildProfile profile, AutomationProperties properties) {
+    private BigDecimal resolveProposedWeight(BigDecimal previousWeight, ChildProfile profile,
+            AutomationProperties properties) {
         if (hasText(properties.getWeight())) {
             return parseDecimal(properties.getWeight(), null);
         }
@@ -407,7 +453,8 @@ public class PoshanTrackerAutomationService {
         }
         try {
             WebDriverWait shortWait = new WebDriverWait(driver, Duration.ofSeconds(3));
-            WebElement element = shortWait.until(ExpectedConditions.visibilityOfElementLocated(locatorParser.parse(locator)));
+            WebElement element = shortWait
+                    .until(ExpectedConditions.visibilityOfElementLocated(locatorParser.parse(locator)));
             String text = element.getText();
             if (hasText(text)) {
                 return new BigDecimal(text.trim());

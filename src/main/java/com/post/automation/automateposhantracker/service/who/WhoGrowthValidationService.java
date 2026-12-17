@@ -75,28 +75,27 @@ public class WhoGrowthValidationService {
                 ? properties.getWhoValidation().getMode().trim().toUpperCase()
                 : "AUTO_ADJUST";
 
-        // --- Step 2: Height-for-Age validation (keep existing logic) ---
+        // --- Step 2: Height-for-Age validation (Stunting Prevention) ---
         if ("AUTO_ADJUST".equals(mode) || "STRICT".equals(mode)) {
-            // When previous height is known, trust the increment (don't decrease)
-            if (profile.getPreviousHeight() != null && profile.getPreviousHeight().compareTo(BigDecimal.ZERO) > 0) {
-                targetHeight = proposedHeight;
-            } else if (!isHeightOk) {
-                targetHeight = clampToAge(proposedHeight,
-                        BigDecimal.valueOf(ageStandard.getHeightMinus2SD()),
-                        BigDecimal.valueOf(ageStandard.getHeightPlus2SD()),
-                        BigDecimal.valueOf(ageStandard.getHeightMedian()));
+            BigDecimal minNormalHeight = BigDecimal.valueOf(ageStandard.getHeightMinus2SD());
+            BigDecimal safeNormalHeight = BigDecimal.valueOf(ageStandard.getHeightMinus1SD());
+            BigDecimal maxNormalHeight = BigDecimal.valueOf(ageStandard.getHeightPlus2SD());
+
+            // Check if height would cause Stunting (< -2 SD)
+            if (targetHeight.compareTo(minNormalHeight) < 0) {
+                targetHeight = safeNormalHeight;
                 adjusted = true;
+                System.out.println(String.format(
+                        "  !! STUNTING PREVENTION: Height %.2f cm at age %dm is Stunted (< -2 SD: %.2f cm). Adjusted to safe normal %.2f cm",
+                        proposedHeight.doubleValue(), profile.getAgeMonths(), minNormalHeight.doubleValue(), targetHeight.doubleValue()));
             }
 
-            // When previous weight is known, trust the increment for age-validation
-            if (profile.getPreviousWeight() != null && profile.getPreviousWeight().compareTo(BigDecimal.ZERO) > 0) {
-                targetWeight = proposedWeight;
-            } else if (!isWeightOk) {
-                targetWeight = clampToAge(proposedWeight,
-                        BigDecimal.valueOf(ageStandard.getWeightMinus2SD()),
-                        BigDecimal.valueOf(ageStandard.getWeightPlus2SD()),
-                        BigDecimal.valueOf(ageStandard.getWeightMedian()));
-                adjusted = true;
+            // Ensure height never decreases below previous recorded height
+            if (profile.getPreviousHeight() != null && profile.getPreviousHeight().compareTo(BigDecimal.ZERO) > 0) {
+                if (targetHeight.compareTo(profile.getPreviousHeight()) < 0) {
+                    targetHeight = profile.getPreviousHeight().add(BigDecimal.valueOf(0.5));
+                    adjusted = true;
+                }
             }
         }
 
@@ -108,16 +107,15 @@ public class WhoGrowthValidationService {
         NutritionStatus finalStatus = originalStatus;
 
         if ("AUTO_ADJUST".equals(mode)) {
-            if (originalStatus.isMalnourished()) {
-                // Child would fall into SAM or MAM — MUST increase weight
+            if (originalStatus.isMalnourished() || wfhStandard.isNearMalnourished(targetWeight)) {
+                // Child would fall into SAM or MAM OR is dangerously near -2 SD boundary — MUST ensure safe normal weight
                 BigDecimal safeWeight = wfhStandard.getSafeNormalWeight();
 
-                // Ensure adjusted weight is not less than previous weight
+                // If previous weight is already higher than safe weight, maintain growth with a healthy monthly increment
                 if (profile.getPreviousWeight() != null
                         && profile.getPreviousWeight().compareTo(BigDecimal.ZERO) > 0
-                        && safeWeight.compareTo(profile.getPreviousWeight()) < 0) {
-                    // Previous weight was already higher; use previous + small increment
-                    safeWeight = profile.getPreviousWeight().add(BigDecimal.valueOf(0.025));
+                        && safeWeight.compareTo(profile.getPreviousWeight()) <= 0) {
+                    safeWeight = profile.getPreviousWeight().add(BigDecimal.valueOf(0.150));
                 }
 
                 // Cross-check: make sure the safe weight doesn't exceed age-based +2SD
@@ -126,11 +124,17 @@ public class WhoGrowthValidationService {
                     safeWeight = ageMaxWeight.subtract(BigDecimal.valueOf(0.1));
                 }
 
+                // Absolute safety floor: safeWeight must NEVER fall below -1 SD (MAM threshold is -2 SD)
+                BigDecimal minSafeFloor = BigDecimal.valueOf(wfhStandard.getWeightMinus1SD());
+                if (safeWeight.compareTo(minSafeFloor) < 0) {
+                    safeWeight = minSafeFloor;
+                }
+
                 System.out.println(String.format(
-                        "  !! SAM/MAM PREVENTION: Weight %.2f kg at %.1f cm would classify as %s.",
+                        "  !! SAM/MAM PREVENTION: Weight %.2f kg at %.1f cm would classify as %s (or at-risk near boundary).",
                         targetWeight.doubleValue(), targetHeight.doubleValue(), originalStatus.getLabel()));
                 System.out.println(String.format(
-                        "     -> Adjusting weight from %.2f kg to %.2f kg (safe normal zone for %.1f cm)",
+                        "     -> Adjusting weight from %.2f kg to %.2f kg (solid safe normal zone for %.1f cm)",
                         targetWeight.doubleValue(), safeWeight.doubleValue(), targetHeight.doubleValue()));
 
                 targetWeight = safeWeight;
@@ -139,6 +143,7 @@ public class WhoGrowthValidationService {
 
             } else if (originalStatus == NutritionStatus.OVERWEIGHT || originalStatus == NutritionStatus.OBESE) {
                 // Child would be overweight — reduce weight to upper normal bound
+                // Child would be overweight — safely clamp weight to upper normal bound to keep status GREEN
                 BigDecimal maxNormalWeight = wfhStandard.getMaxNormalWeight();
 
                 // Don't go below previous weight
@@ -153,11 +158,24 @@ public class WhoGrowthValidationService {
                         targetWeight.doubleValue(), targetHeight.doubleValue(), originalStatus.getLabel()));
                 System.out.println(String.format(
                         "     -> Adjusting weight from %.2f kg to %.2f kg (upper normal zone for %.1f cm)",
+                        "     -> Clamping weight from %.2f kg to %.2f kg (safely inside normal green zone for %.1f cm)",
                         targetWeight.doubleValue(), maxNormalWeight.doubleValue(), targetHeight.doubleValue()));
 
                 targetWeight = maxNormalWeight;
                 adjusted = true;
                 finalStatus = wfhStandard.classify(targetWeight);
+            }
+
+            // Cross-check: Underweight Prevention for Age (Weight-for-Age must not fall below -2 SD)
+            BigDecimal ageMinWeight = BigDecimal.valueOf(ageStandard.getWeightMinus2SD());
+            BigDecimal ageSafeWeight = BigDecimal.valueOf(ageStandard.getWeightMinus1SD());
+            if (targetWeight.compareTo(ageMinWeight) < 0) {
+                targetWeight = ageSafeWeight;
+                adjusted = true;
+                finalStatus = wfhStandard.classify(targetWeight);
+                System.out.println(String.format(
+                        "  !! UNDERWEIGHT PREVENTION: Weight adjusted to safe age normal %.2f kg (age %dm)",
+                        targetWeight.doubleValue(), profile.getAgeMonths()));
             }
         }
 

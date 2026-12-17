@@ -19,7 +19,7 @@ automation:
   new-command-timeout-seconds: 180
   beneficiary-name: ""
   height-increment-inches: "1"
-  weight-increment-grams: "25"
+  weight-increment-grams: "150"
   height: ""
   weight: ""
   who-validation:
